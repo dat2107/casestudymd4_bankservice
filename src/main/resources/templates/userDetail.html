@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chi tiết người dùng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+<div class="max-w-7xl mx-auto">
+    <!-- Breadcrumb -->
+    <nav class="mb-6 text-sm text-gray-600">
+        <a href="/dashboard" class="text-blue-600 hover:underline">Bảng điều khiển</a> /
+        <a href="/user" class="text-blue-600 hover:underline">Người dùng</a> /
+        <span class="text-gray-800 font-semibold">Chi tiết</span>
+    </nav>
+
+    <!-- Title -->
+    <h1 class="text-3xl font-bold mb-6">Chi tiết người dùng</h1>
+
+    <div class="grid grid-cols-3 gap-6">
+        <!-- User Information -->
+        <div class="bg-white shadow-lg rounded-lg p-6">
+            <h2 class="text-xl font-semibold mb-4">Thông tin người dùng</h2>
+            <div class="space-y-2 text-gray-700">
+                <p><span class="font-semibold">Mã:</span> <span id="userId"></span></p>
+                <p><span class="font-semibold">Email:</span> <span id="userEmail"></span></p>
+                <p><span class="font-semibold">Họ và tên:</span> <span id="userName"></span></p>
+                <p><span class="font-semibold">Số điện thoại:</span> <span id="userPhone"></span></p>
+            </div>
+            <button onclick="navigate(event, '/user')"
+                    class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                Quay lại
+            </button>
+        </div>
+
+        <!-- User Cards -->
+        <div class="col-span-2 bg-white shadow-lg rounded-lg p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-semibold">Thẻ người dùng</h2>
+                <button id="btnCreateCard"
+                        onclick="navigate(event, '/createCard?accountId=' + this.getAttribute('data-account-id'))"
+                        class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                    Tạo thẻ
+                </button>
+            </div>
+
+            <div id="cardsContainer" class="grid grid-cols-2 gap-4">
+                <!-- Các thẻ sẽ được render ở đây -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/userDetail.js"></script>
+</body>
+</html>
